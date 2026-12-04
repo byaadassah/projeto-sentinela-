@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: hospital-system
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOSPITAL_DB_FILE
+        value: /tmp/hospital-system-db.json
